@@ -1,57 +1,128 @@
 # Library Catalog, Membership and Lending System
 
-Angular frontend + Spring Boot REST API + MySQL.
+An integrated Library Management System built using Angular, Spring Boot REST API and MySQL.
 
 ## Prerequisites
+
 - Java 17+
-- MySQL 8+ (running)
-- Node 18.19+ / 20+ and Angular CLI (frontend only)
+- MySQL 8+
+- Node.js 20+
+- npm 10+
+- Angular CLI 17+
 
-## Backend setup (Spring Boot, port 8080)
+## Backend Setup (Spring Boot)
 
-1. Load the schema and sample data (first time only):
+The backend runs on port 8080.
 
-        mysql -u root -p -e "DROP DATABASE IF EXISTS library_db;"
-        mysql -u root -p < schema.sql
+### 1. Database Setup
 
-2. Start the API (use your own MySQL root password):
+Load the schema and sample data into MySQL (first-time setup only):
 
-        cd backend
-        export DB_PASSWORD='your_mysql_password'
-        ./mvnw spring-boot:run
+```bash
+mysql -u root -p < schema.sql
+```
 
-3. Check it works:
+If the database already exists and contains project data, do not reload the schema unnecessarily.
 
-        curl localhost:8080/api/dashboard
+### 2. Start the Backend
 
-The database password is read from the DB_PASSWORD environment variable. No secrets are stored in the repo.
+Navigate to the backend folder:
 
-## Frontend setup (Angular, port 4200)
+```cmd
+cd backend
+```
 
-    cd frontend
-    npm install
-    ng serve
+Set your MySQL password in Windows CMD:
 
-Open http://localhost:4200. The API base URL is http://localhost:8080/api (CORS is enabled for port 4200).
+```cmd
+set DB_PASSWORD=your_mysql_password
+```
 
-## REST API summary
-See API_CONTRACT.md for all endpoints and JSON field names.
+Start Spring Boot:
+
+```cmd
+mvnw.cmd spring-boot:run
+```
+
+### 3. Verify Backend
+
+Run:
+
+```cmd
+curl.exe http://localhost:8080/api/dashboard
+```
+
+The API should return dashboard statistics.
+
+## Frontend Setup (Angular)
+
+### 1. Navigate to Frontend
+
+```cmd
+cd frontend
+```
+
+### 2. Install Dependencies
+
+```cmd
+npm install
+```
+
+### 3. Start Angular
+
+```cmd
+ng serve --proxy-config proxy.conf.json
+```
+
+Open the localhost URL displayed in the terminal.
+
+The frontend communicates with the backend through the `/api` proxy.
+
+## Application Modules
+
+1. Dashboard
+2. Books Management
+3. Members Management
+4. Book Copies Management
+5. Loans Management
+6. Reservations Management
+
+## REST API Summary
+
+Base URL: `http://localhost:8080/api`
+
+See `API_CONTRACT.md` for complete endpoints and JSON field names.
 
 | Resource | Endpoint |
 |---|---|
-| Books | /api/books (supports ?q=search) |
-| Members | /api/members (supports ?q=search) |
-| Book copies | /api/book-copies (supports ?bookId=) |
-| Loans | /api/loans, POST /api/loans/issue, POST /api/loans/{id}/return, GET /api/loans/overdue |
-| Reservations | /api/reservations, POST /api/reservations/{id}/cancel |
-| Dashboard | GET /api/dashboard |
+| Books | /api/books |
+| Members | /api/members |
+| Book Copies | /api/book-copies |
+| Loans | /api/loans |
+| Reservations | /api/reservations |
+| Dashboard | /api/dashboard |
 
-## Business rules
-- A copy can be issued only if it is AVAILABLE and the member is ACTIVE (otherwise 409).
-- Returning a loan sets the copy to AVAILABLE, or MAINTENANCE if damaged.
-- A member cannot hold two ACTIVE reservations for the same book (409).
-- Records with history cannot be hard-deleted (409). Use status instead: member INACTIVE, copy MAINTENANCE, reservation CANCELLED.
-- Errors are JSON: {"status": 409, "message": "..."}; validation errors also include field-level "errors".
+## Business Rules
+
+- A copy can be issued only if it is AVAILABLE and the member is ACTIVE.
+- Returning a loan sets the copy to AVAILABLE or MAINTENANCE if damaged.
+- A member cannot hold two ACTIVE reservations for the same book.
+- Records with history cannot be hard-deleted.
+- Members can be marked INACTIVE.
+- Copies can be marked MAINTENANCE.
+- Reservations can be CANCELLED.
+- Errors are returned in JSON format.
 
 ## Database
-MySQL InnoDB tables: book, member, book_copy, loan, reservation, with primary keys, foreign keys and unique constraints (isbn, membership_number, email, accession_number, loan_number). See schema.sql.
+
+MySQL InnoDB tables:
+
+- book
+- member
+- book_copy
+- loan
+- reservation
+
+The database uses primary keys, foreign keys and unique constraints.
+
+See `schema.sql` for the database structure and sample data.

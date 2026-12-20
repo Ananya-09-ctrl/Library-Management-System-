@@ -1,0 +1,132 @@
+<div class="copies-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Book Copies</h1>
+      <p>Manage individual copies of books in your library.</p>
+    </div>
+
+    <button class="add-button" (click)="openForm()">
+      + Add Book Copy
+    </button>
+  </div>
+
+  <!-- Add Book Copy Form -->
+  <div class="form-container" *ngIf="showForm">
+
+    <h2>{{ editingIndex !== null ? 'Edit Book Copy' : 'Add New Book Copy' }}</h2>
+
+    <form (ngSubmit)="addCopy()">
+
+      <input type="number"
+        placeholder="Book ID"
+        [(ngModel)]="newCopy.bookId"
+        name="bookId"
+        required>
+
+      <input type="text"
+        placeholder="Accession Number"
+        [(ngModel)]="newCopy.accessionNumber"
+        name="accessionNumber"
+        required>
+
+      <input type="text"
+        placeholder="Shelf Location"
+        [(ngModel)]="newCopy.shelfLocation"
+        name="shelfLocation"
+        required>
+
+      <select [(ngModel)]="newCopy.copyStatus" name="copyStatus">
+        <option value="AVAILABLE">AVAILABLE</option>
+        <option value="ISSUED">ISSUED</option>
+        <option value="MAINTENANCE">MAINTENANCE</option>
+      </select>
+
+      <input type="text"
+        placeholder="Condition Notes"
+        [(ngModel)]="newCopy.conditionNotes"
+        name="conditionNotes">
+
+      <div class="form-buttons">
+        <button type="submit" class="add-button">
+  {{ editingIndex !== null ? 'Update Copy' : 'Save Copy' }}
+</button>
+        <button type="button" class="cancel-button"
+          (click)="closeForm()">Cancel</button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Search and Filter -->
+  <div class="search-section">
+
+    <input type="text"
+      placeholder="Search by accession number or book ID..."
+      [(ngModel)]="searchText">
+
+    <select [(ngModel)]="selectedStatus">
+      <option>All Status</option>
+      <option>AVAILABLE</option>
+      <option>ISSUED</option>
+      <option>MAINTENANCE</option>
+    </select>
+
+  </div>
+
+  <!-- Book Copies Table -->
+  <div class="table-container">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Copy ID</th>
+          <th>Book ID</th>
+          <th>Accession Number</th>
+          <th>Shelf Location</th>
+          <th>Status</th>
+          <th>Condition Notes</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let copy of copies; let i = index">
+
+          <ng-container *ngIf="
+            (copy.bookId + copy.accessionNumber)
+            .toLowerCase().includes(searchText.toLowerCase()) &&
+            (selectedStatus === 'All Status' || copy.copyStatus === selectedStatus)">
+
+            <td>{{ copy.copyId }}</td>
+            <td>{{ copy.bookId }}</td>
+            <td>{{ copy.accessionNumber }}</td>
+            <td>{{ copy.shelfLocation }}</td>
+            <td>{{ copy.copyStatus }}</td>
+            <td>{{ copy.conditionNotes }}</td>
+
+            <td>
+              <button class="edit-button"
+  (click)="editCopy(i)">Edit</button>
+
+<button class="delete-button"
+  (click)="deleteCopy(i)">Delete</button>
+            </td>
+
+          </ng-container>
+
+        </tr>
+
+        <tr *ngIf="copies.length === 0">
+          <td colspan="7" class="empty-message">
+            No book copies available. Add your first copy!
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+
+</div>

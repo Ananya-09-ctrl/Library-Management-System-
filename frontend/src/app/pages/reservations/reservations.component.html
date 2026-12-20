@@ -1,0 +1,134 @@
+<div class="reservations-page">
+  <div class="page-header">
+    <div>
+      <h1>Reservations Management</h1>
+      <p>Manage book reservations made by library members.</p>
+    </div>
+
+    <button class="add-button" (click)="openForm()">+ Add Reservation</button>
+  </div>
+
+  <div class="form-container" *ngIf="showForm">
+    <h2>
+      {{ editingIndex !== null ? "Edit Reservation" : "Add New Reservation" }}
+    </h2>
+
+    <form (ngSubmit)="addReservation()">
+      <input
+        type="number"
+        placeholder="Book ID"
+        [(ngModel)]="newReservation.bookId"
+        name="bookId"
+        required
+      />
+
+      <input
+        type="number"
+        placeholder="Member ID"
+        [(ngModel)]="newReservation.memberId"
+        name="memberId"
+        required
+      />
+
+      <div class="date-field">
+        <label>Reservation Date</label>
+        <input
+          type="date"
+          [(ngModel)]="newReservation.reservationDate"
+          name="reservationDate"
+          required
+        />
+      </div>
+
+      <div class="date-field">
+        <label>Expiry Date</label>
+        <input
+          type="date"
+          [(ngModel)]="newReservation.expiryDate"
+          name="expiryDate"
+          required
+        />
+      </div>
+
+      <select
+        [(ngModel)]="newReservation.reservationStatus"
+        name="reservationStatus"
+      >
+        <option value="ACTIVE">ACTIVE</option>
+        <option value="CANCELLED">CANCELLED</option>
+        <option value="FULFILLED">FULFILLED</option>
+        <option value="EXPIRED">EXPIRED</option>
+      </select>
+
+      <div class="form-buttons">
+        <button type="submit" class="add-button">
+          {{
+            editingIndex !== null ? "Update Reservation" : "Save Reservation"
+          }}
+        </button>
+        <button type="button" class="cancel-button" (click)="closeForm()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="search-section">
+    <input
+      type="text"
+      placeholder="Search by Book ID or Member ID..."
+      [(ngModel)]="searchText"
+    />
+
+    <select [(ngModel)]="selectedStatus">
+      <option>All Reservations</option>
+      <option>ACTIVE</option>
+      <option>CANCELLED</option>
+      <option>FULFILLED</option>
+      <option>EXPIRED</option>
+    </select>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Reservation ID</th>
+          <th>Book ID</th>
+          <th>Member ID</th>
+          <th>Reservation Date</th>
+          <th>Expiry Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let reservation of filteredReservations; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ reservation.bookId }}</td>
+          <td>{{ reservation.memberId }}</td>
+          <td>{{ reservation.reservationDate }}</td>
+          <td>{{ reservation.expiryDate }}</td>
+          <td>{{ reservation.reservationStatus }}</td>
+
+          <td>
+            <button class="edit-button" (click)="editReservation(i)">
+              Edit
+            </button>
+
+            <button class="delete-button" (click)="deleteReservation(i)">
+              Delete
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredReservations.length === 0">
+          <td colspan="7" class="empty-message">
+            No reservations found. Add your first reservation!
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

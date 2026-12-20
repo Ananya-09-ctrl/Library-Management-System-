@@ -1,0 +1,129 @@
+<div class="books-page">
+  <div class="page-header">
+    <div>
+      <h1>Books Catalogue</h1>
+      <p>Manage and organize your library collection.</p>
+    </div>
+
+    <button class="add-button" (click)="openForm()">+ Add New Book</button>
+  </div>
+
+  <!-- Add Book Form -->
+  <div class="form-container" *ngIf="showForm">
+    <h2>{{ editingIndex !== null ? "Edit Book" : "Add New Book" }}</h2>
+    <h2>{{ editingIndex !== null ? "Edit Book" : "Add New Book" }}</h2>
+
+    <form (ngSubmit)="addBook()">
+      <input
+        type="text"
+        placeholder="ISBN"
+        [(ngModel)]="newBook.isbn"
+        name="isbn"
+        required
+      />
+
+      <input
+        type="text"
+        placeholder="Book Title"
+        [(ngModel)]="newBook.title"
+        name="title"
+        required
+      />
+
+      <input
+        type="text"
+        placeholder="Author Name"
+        [(ngModel)]="newBook.authorName"
+        name="authorName"
+        required
+      />
+
+      <input
+        type="text"
+        placeholder="Publisher"
+        [(ngModel)]="newBook.publisher"
+        name="publisher"
+      />
+
+      <select [(ngModel)]="newBook.category" name="category" required>
+        <option value="">Select Category</option>
+        <option>Fiction</option>
+        <option>Science</option>
+        <option>Technology</option>
+        <option>History</option>
+        <option>Other</option>
+      </select>
+
+      <input
+        type="number"
+        placeholder="Publication Year"
+        [(ngModel)]="newBook.publicationYear"
+        name="publicationYear"
+      />
+
+      <div class="form-buttons">
+        <button type="submit" class="add-button">
+          {{ editingIndex !== null ? "Update Book" : "Save Book" }}
+        </button>
+        <button type="button" class="cancel-button" (click)="closeForm()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Search Section -->
+  <div class="search-section">
+    <input type="text" placeholder="Search by title, author or ISBN..." />
+
+    <select>
+      <option>All Categories</option>
+      <option>Fiction</option>
+      <option>Science</option>
+      <option>Technology</option>
+      <option>History</option>
+    </select>
+  </div>
+
+  <!-- Books Table -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Book ID</th>
+          <th>ISBN</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Publisher</th>
+          <th>Category</th>
+          <th>Year</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let book of books; let i = index">
+          <td>{{ book.bookId }}</td>
+          <td>{{ book.isbn }}</td>
+          <td>{{ book.title }}</td>
+          <td>{{ book.authorName }}</td>
+          <td>{{ book.publisher }}</td>
+          <td>{{ book.category }}</td>
+          <td>{{ book.publicationYear }}</td>
+          <td>
+            <button class="edit-button" (click)="editBook(i)">Edit</button>
+            <button class="delete-button" (click)="deleteBook(i)">
+              Delete
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="books.length === 0">
+          <td colspan="8" class="empty-message">
+            No books available. Add your first book!
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

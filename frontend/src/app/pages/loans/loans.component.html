@@ -1,0 +1,117 @@
+<div class="loans-page">
+  <div class="page-header">
+    <div>
+      <h1>Loans Management</h1>
+      <p>Track issued and returned library books.</p>
+    </div>
+
+    <button class="add-button" (click)="openForm()">+ Issue New Book</button>
+  </div>
+
+  <div class="form-container" *ngIf="showForm">
+    <h2>{{ editingIndex !== null ? "Edit Loan" : "Issue New Book" }}</h2>
+
+    <form (ngSubmit)="addLoan()">
+      <input
+        type="number"
+        placeholder="Book Copy ID"
+        [(ngModel)]="newLoan.copyId"
+        name="copyId"
+        required
+      />
+
+      <input
+        type="number"
+        placeholder="Member ID"
+        [(ngModel)]="newLoan.memberId"
+        name="memberId"
+        required
+      />
+
+      <div class="form-buttons">
+        <button type="submit" class="add-button">
+          {{ editingIndex !== null ? "Update Loan" : "Issue Book" }}
+        </button>
+
+        <button type="button" class="cancel-button" (click)="closeForm()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="search-section">
+    <input
+      type="text"
+      placeholder="Search by loan number or member ID..."
+      [(ngModel)]="searchText"
+    />
+
+    <select [(ngModel)]="selectedStatus">
+      <option>All Loans</option>
+      <option>ISSUED</option>
+      <option>RETURNED</option>
+    </select>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Loan ID</th>
+          <th>Loan Number</th>
+          <th>Copy ID</th>
+          <th>Member ID</th>
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th>Return Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let loan of loans; let i = index">
+          <ng-container
+            *ngIf="
+              (loan.loanNumber + loan.memberId)
+                .toLowerCase()
+                .includes(searchText.toLowerCase()) &&
+              (selectedStatus === 'All Loans' ||
+                loan.loanStatus === selectedStatus)
+            "
+          >
+            <td>{{ loan.loanId }}</td>
+            <td>{{ loan.loanNumber }}</td>
+            <td>{{ loan.copyId }}</td>
+            <td>{{ loan.memberId }}</td>
+            <td>{{ loan.issueDate }}</td>
+            <td>{{ loan.dueDate }}</td>
+            <td>{{ loan.returnDate || "-" }}</td>
+            <td>{{ loan.loanStatus }}</td>
+
+            <td>
+              <button
+                *ngIf="loan.loanStatus === 'ISSUED'"
+                class="return-button"
+                (click)="returnBook(i)"
+              >
+                Return
+              </button>
+
+              <button class="delete-button" (click)="deleteLoan(i)">
+                Delete
+              </button>
+            </td>
+          </ng-container>
+        </tr>
+
+        <tr *ngIf="loans.length === 0">
+          <td colspan="9" class="empty-message">
+            No loan records available yet!
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

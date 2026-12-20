@@ -1,0 +1,51 @@
+<div class="dashboard">
+
+  <div class="welcome-section">
+    <div>
+      <h1>Library Dashboard</h1>
+      <p>Welcome back! Here's an overview of your library.</p>
+    </div>
+
+    <button class="add-button" routerLink="/books">
+      + Add New Book
+    </button>
+  </div>
+
+  <div class="stats-container">
+
+    <div class="stat-card">
+      <div class="icon">📚</div>
+      <h3>Total Books</h3>
+      <h2>{{ totalBooks }}</h2>
+      <p>Books in catalogue</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon">📖</div>
+      <h3>Available Copies</h3>
+      <h2>{{ availableCopies }}</h2>
+      <p>Ready to issue</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon">📋</div>
+      <h3>Active Loans</h3>
+      <h2>{{ activeLoans }}</h2>
+      <p>Currently issued</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon">⏰</div>
+      <h3>Overdue Loans</h3>
+      <h2>{{ overdueLoans }}</h2>
+      <p>Past due date</p>
+    </div>
+
+  </div>
+
+  <div class="recent-section">
+    <h2>Library Management System</h2>
+    <p>Manage books, members, copies, loans and reservations from one place.</p>
+  </div>
+
+</div>
